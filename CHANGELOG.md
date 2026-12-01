@@ -3,7 +3,7 @@
 Each release's notes on GitHub are taken from its section here, so keep every entry a short bulleted
 list of changes. Add the section before pushing the tag; the release fails if it's missing.
 
-## Unreleased
+## 2.0.3
 
 - Can be updated from GitHub releases by a mod manager that reads modinfo's `github=` line.
 
