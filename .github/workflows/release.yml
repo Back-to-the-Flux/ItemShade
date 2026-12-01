@@ -1,4 +1,4 @@
-# Pushing a tag vX.Y.Z publishes a GitHub release with ItemShade-vX.Y.Z.zip, ready for Fluffy Mod Manager
+# Pushing a tag vX.Y.Z publishes a GitHub release with ItemShade-vX.Y.Z.zip, ready for a mod manager
 # (modinfo.ini and reframework/ at the zip root). The tag must match "version=" in modinfo.ini.
 name: Release
 
@@ -13,7 +13,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check the tag matches modinfo.ini
         run: |
@@ -29,12 +29,12 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           git archive --format=tar -o mod.tar HEAD
           mkdir pkg && tar -xf mod.tar -C pkg
-          # Fluffy lists mods by modinfo's name=; add the version so it shows there. CRLF like the local builds.
+          # Mod managers list mods by modinfo's name=; add the version so it shows there. CRLF like the local builds.
           sed -i 's/\r$//' pkg/modinfo.ini
           sed -i "s/^name=.*/& ${version}/; s/\$/\r/" pkg/modinfo.ini
           (cd pkg && zip -r -X "../ItemShade-${GITHUB_REF_NAME}.zip" .)
 
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: ItemShade-${{ github.ref_name }}.zip
           generate_release_notes: true

@@ -21,13 +21,14 @@ can't equip is shaded, quest and key items are tinted, and equipped gear gets a 
 
 ## Install
 
-**Fluffy Mod Manager**
+**With a mod manager**
 
 1. Download `ItemShade-vX.Y.Z.zip` from [Releases](../../releases/latest).
-2. Put the zip (don't unpack it) into `<game>\Games\DragonsDogma2\Mods`.
-3. Tick **Hoarder Deluxe - ItemShade** in Fluffy Mod Manager.
+2. Add the zip (don't unpack it) to any Dragon's Dogma 2 mod manager that installs REFramework
+   script mods. The zip has `modinfo.ini` and `reframework` at its root.
+3. Enable **Hoarder Deluxe - ItemShade**.
 
-To update: untick the old version in Fluffy, remove its zip, add the new zip and tick it.
+To update, replace the old version with the new zip.
 
 **By hand**
 
