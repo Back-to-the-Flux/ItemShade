@@ -34,7 +34,18 @@ jobs:
           sed -i "s/^name=.*/& ${version}/; s/\$/\r/" pkg/modinfo.ini
           (cd pkg && zip -r -X "../ItemShade-${GITHUB_REF_NAME}.zip" .)
 
+      - name: Release notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          # The bullets under "## <version>", up to the next "## " heading. Mod managers show these as "What's new".
+          awk -v h="## ${version}" '$0==h {f=1; next} /^## / {f=0} f' CHANGELOG.md | sed '/^\s*$/d' > notes.md
+          if [ ! -s notes.md ]; then
+            echo "CHANGELOG.md has no '## ${version}' section"
+            exit 1
+          fi
+          cat notes.md
+
       - uses: softprops/action-gh-release@v3
         with:
           files: ItemShade-${{ github.ref_name }}.zip
-          generate_release_notes: true
+          body_path: notes.md
